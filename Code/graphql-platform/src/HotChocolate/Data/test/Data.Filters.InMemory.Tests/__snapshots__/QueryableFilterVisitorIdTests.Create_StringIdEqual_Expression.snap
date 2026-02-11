@@ -1,0 +1,53 @@
+testatest
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "bar": "Rm9vOnRlc3RhdGVzdA=="
+      }
+    ]
+  }
+}
+---------------
+
+testbtest
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "bar": "Rm9vOnRlc3RidGVzdA=="
+      }
+    ]
+  }
+}
+---------------
+
+null
+---------------
+{
+  "errors": [
+    {
+      "message": "The provided value for filter `eq` of type IdOperationFilterInput is invalid. Null values are not supported.",
+      "locations": [
+        {
+          "line": 1,
+          "column": 28
+        }
+      ],
+      "path": [
+        "root"
+      ],
+      "extensions": {
+        "code": "HC0026",
+        "expectedType": "ID!",
+        "filterType": "IdOperationFilterInput"
+      }
+    }
+  ],
+  "data": {
+    "root": null
+  }
+}
+---------------

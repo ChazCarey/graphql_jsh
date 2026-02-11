@@ -1,0 +1,9 @@
+**/build/
+**/dist/
+**/coverage/
+**/node_modules/
+website/blog/2018-03-25-medium-article.md
+website/blog/2020-08-19-devto-article.md
+website/versioned_docs/*
+# FIXME: Remove
+CHANGELOG.md

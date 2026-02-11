@@ -1,0 +1,15 @@
+﻿{
+  "data": {
+    "foo": {
+      "someId": "QmFyOjE=",
+      "someIds": [
+        "QmF6OjE="
+      ],
+      "interceptedId": 1,
+      "interceptedIds": [
+        1,
+        2
+      ]
+    }
+  }
+}

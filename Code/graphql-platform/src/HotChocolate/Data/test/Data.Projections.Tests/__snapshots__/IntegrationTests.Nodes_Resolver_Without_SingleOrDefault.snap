@@ -1,0 +1,11 @@
+{
+  "data": {
+    "nodes": [
+      {
+        "id": "QmFyOkE=",
+        "__typename": "Bar",
+        "fieldOfBar": "fieldOfBar"
+      }
+    ]
+  }
+}

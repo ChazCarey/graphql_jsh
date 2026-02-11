@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>StrawberryShake.Resources</PackageId>
+    <AssemblyName>StrawberryShake.Resources</AssemblyName>
+    <RootNamespace>StrawberryShake</RootNamespace>
+    <Description>Resources for StrawberryShake GraphQL clients.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="StrawberryShake.CodeGeneration.CSharp" />
+    <InternalsVisibleTo Include="StrawberryShake.CodeGeneration" />
+    <InternalsVisibleTo Include="StrawberryShake.Core" />
+    <InternalsVisibleTo Include="StrawberryShake.Transport.Http" />
+    <InternalsVisibleTo Include="StrawberryShake.Transport.InMemory" />
+    <InternalsVisibleTo Include="StrawberryShake.Transport.WebSockets" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>

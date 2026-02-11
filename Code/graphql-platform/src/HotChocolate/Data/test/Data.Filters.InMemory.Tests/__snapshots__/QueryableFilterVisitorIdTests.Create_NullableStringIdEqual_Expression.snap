@@ -1,0 +1,38 @@
+testatest
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "bar": "Rm9vTnVsbGFibGU6dGVzdGF0ZXN0"
+      }
+    ]
+  }
+}
+---------------
+
+testbtest
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "bar": "Rm9vTnVsbGFibGU6dGVzdGF0ZXN0"
+      }
+    ]
+  }
+}
+---------------
+
+null
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "bar": null
+      }
+    ]
+  }
+}
+---------------

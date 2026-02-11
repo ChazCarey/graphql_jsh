@@ -1,0 +1,19 @@
+schema {
+  query: PetQuery
+}
+
+interface Canine implements Pet {
+  name: String!
+}
+
+interface Pet {
+  name: String!
+}
+
+type Dog implements Canine & Pet {
+  name: String!
+}
+
+type PetQuery {
+  dog: Pet!
+}

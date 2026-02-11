@@ -1,0 +1,57 @@
+using StrawberryShake.CodeGeneration.CSharp.Builders;
+using StrawberryShake.CodeGeneration.CSharp.Extensions;
+using StrawberryShake.CodeGeneration.Descriptors.TypeDescriptors;
+using static StrawberryShake.CodeGeneration.Utilities.NameUtils;
+
+namespace StrawberryShake.CodeGeneration.CSharp.Generators;
+
+public partial class JsonResultBuilderGenerator
+{
+    private const string Child = "child";
+
+    private void AddArrayHandler(
+        ClassBuilder classBuilder,
+        MethodBuilder methodBuilder,
+        ListTypeDescriptor listTypeDescriptor,
+        HashSet<string> processed)
+    {
+        var listVarName = GetParameterName(listTypeDescriptor.Name) + "s";
+
+        methodBuilder
+            .AddCode(
+                AssignmentBuilder
+                    .New()
+                    .SetLeftHandSide($"var {listVarName}")
+                    .SetRightHandSide(
+                        CodeBlockBuilder
+                            .New()
+                            .AddCode("new ")
+                            .AddCode(TypeNames.List)
+                            .AddCode("<")
+                            .AddCode(
+                                listTypeDescriptor.InnerType
+                                    .ToStateTypeReference()
+                                    .SkipTrailingSpace())
+                            .AddCode(">")
+                            .AddCode("()")))
+            .AddEmptyLine()
+            .AddCode(
+                ForEachBuilder
+                    .New()
+                    .SetLoopHeader(
+                        $"{TypeNames.JsonElement} {Child} in {Obj}.Value.EnumerateArray()")
+                    .AddCode(
+                        MethodCallBuilder
+                            .New()
+                            .SetMethodName(listVarName, nameof(List<object>.Add))
+                            .AddArgument(
+                                BuildUpdateMethodCall(
+                                    listTypeDescriptor.InnerType,
+                                    CodeInlineBuilder.From(Child),
+                                    setNullForgiving: false))))
+            .AddEmptyLine()
+            .AddCode($"return {listVarName};");
+
+        AddDeserializeMethod(listTypeDescriptor.InnerType, classBuilder, processed);
+    }
+}

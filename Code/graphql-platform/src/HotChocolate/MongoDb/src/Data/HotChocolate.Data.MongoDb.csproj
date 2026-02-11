@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>HotChocolate.Data.MongoDb</PackageId>
+    <AssemblyName>HotChocolate.Data.MongoDb</AssemblyName>
+    <RootNamespace>HotChocolate.Data.MongoDb</RootNamespace>
+    <Description>Contains extensions for seamless integration of MongoDb into the HotChocolate.Data package</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Core\src\Execution\HotChocolate.Execution.csproj"/>
+    <ProjectReference Include="..\..\..\Core\src\Types.OffsetPagination\HotChocolate.Types.OffsetPagination.csproj"/>
+    <ProjectReference Include="..\..\..\Data\src\Data\HotChocolate.Data.csproj"/>
+    <ProjectReference Include="..\Types\HotChocolate.Types.MongoDb.csproj"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MongoDB.Driver" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="MongoDbResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>MongoDbResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="MongoDbResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MongoDbResources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>

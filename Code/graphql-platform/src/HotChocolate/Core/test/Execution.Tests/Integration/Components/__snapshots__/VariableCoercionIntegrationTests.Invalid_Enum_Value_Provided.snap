@@ -1,0 +1,15 @@
+{
+  "errors": [
+    {
+      "message": "GenderEnum cannot parse the given literal of type `EnumValueNode`.",
+      "path": [
+        "user",
+        "gender"
+      ],
+      "extensions": {
+        "coordinate": "UserInput.gender",
+        "fieldType": "GenderEnum"
+      }
+    }
+  ]
+}

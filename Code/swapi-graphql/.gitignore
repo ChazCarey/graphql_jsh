@@ -1,0 +1,11 @@
+/lib
+/netlify-lambda-lib
+/public/schema.js
+node_modules
+npm-debug.log
+/coverage
+/cache/data.json
+
+# Local Netlify folder
+.netlify/
+.idea/

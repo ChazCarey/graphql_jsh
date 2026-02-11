@@ -1,0 +1,37 @@
+{
+  "errors": [
+    {
+      "message": "The OneOf Input Object `ExampleInput` requires that exactly one field must be supplied and that field must not be `null`.",
+      "locations": [
+        {
+          "line": 1,
+          "column": 18
+        }
+      ],
+      "path": [
+        "example"
+      ],
+      "extensions": {
+        "type": "ExampleInput",
+        "specifiedBy": "https://spec.graphql.org/draft/#sec-All-Variable-Usages-Are-Allowed",
+        "rfc": "https://github.com/graphql/graphql-spec/pull/825"
+      }
+    },
+    {
+      "message": "The specified input object field `c` does not exist.",
+      "locations": [
+        {
+          "line": 1,
+          "column": 28
+        }
+      ],
+      "path": [
+        "example"
+      ],
+      "extensions": {
+        "field": "c",
+        "specifiedBy": "https://spec.graphql.org/October2021/#sec-Input-Object-Field-Names"
+      }
+    }
+  ]
+}

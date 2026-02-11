@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "apollo-server",
+  "url": "https://www.apollographql.com/docs/apollo-server",
+  "packageManager": "yarn@3.2.3",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node ."
+  },
+  "dependencies": {
+    "@apollo/server": "^4.9.5",
+    "graphql": "^16.8.1"
+  }
+}

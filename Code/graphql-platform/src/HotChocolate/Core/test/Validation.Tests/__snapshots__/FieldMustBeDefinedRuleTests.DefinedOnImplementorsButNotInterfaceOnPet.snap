@@ -1,0 +1,27 @@
+{
+  "Message": "The field `nickname` does not exist on the type `Pet`.",
+  "Code": null,
+  "Path": {
+    "Name": "dog",
+    "Parent": {
+      "Parent": null,
+      "Length": 0,
+      "IsRoot": true
+    },
+    "Length": 1,
+    "IsRoot": false
+  },
+  "Locations": [
+    {
+      "Line": 8,
+      "Column": 5
+    }
+  ],
+  "Extensions": {
+    "type": "Pet",
+    "field": "nickname",
+    "responseName": "nickname",
+    "specifiedBy": "https://spec.graphql.org/October2021/#sec-Field-Selections-on-Objects-Interfaces-and-Unions-Types"
+  },
+  "Exception": null
+}

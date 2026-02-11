@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "incremental": true,
+    "outDir": "dist",
+    "baseUrl": ".",
+
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["esnext"],
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "importHelpers": true,
+    "resolveJsonModule": true,
+    "sourceMap": true,
+    "declaration": true,
+    "downlevelIteration": true,
+
+    "noImplicitAny": false,
+
+    "ignoreDeprecations": "5.0",
+
+    "skipLibCheck": true,
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+
+    "paths": {
+      "cross-inspect": ["packages/inspect/src/index.ts"],
+      "@graphql-tools/*-loader": [
+        "packages/loaders/*/src/index.ts",
+        "packages/*-loader/src/index.ts"
+      ],
+      "@graphql-tools/executor-*": ["packages/executors/*/src/index.ts"],
+      "@graphql-tools/*": ["packages/*/src/index.ts"]
+    }
+  },
+  "include": ["packages"],
+  "exclude": ["**/node_modules", "**/dist", "**/test-files"]
+}

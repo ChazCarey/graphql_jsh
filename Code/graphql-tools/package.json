@@ -1,0 +1,117 @@
+{
+  "name": "graphql-tools-monorepo",
+  "description": "Useful tools to create and manipulate GraphQL schemas.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ardatan/graphql-tools.git"
+  },
+  "homepage": "https://github.com/ardatan/graphql-tools#readme",
+  "bugs": {
+    "url": "https://github.com/ardatan/graphql-tools/issues"
+  },
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "packages/loaders/*",
+    "packages/executors/*",
+    "website"
+  ],
+  "packageManager": "npm@11.7.0",
+  "keywords": [
+    "GraphQL",
+    "Apollo",
+    "JavaScript",
+    "TypeScript",
+    "Mock",
+    "Schema",
+    "Schema Language",
+    "Tools"
+  ],
+  "scripts": {
+    "build": "bob build",
+    "build:api-docs": "tsx scripts/build-api-docs",
+    "ci:lint": "cross-env \"ESLINT_USE_FLAT_CONFIG=false\" eslint --ext .ts . --output-file eslint_report.json --format json",
+    "clean-dist": "rimraf \"packages/**/dist\" && rimraf \".bob\"",
+    "lint": "cross-env \"ESLINT_USE_FLAT_CONFIG=false\" eslint --ext .ts .",
+    "postbuild": "tsx scripts/postbuild.ts",
+    "postinstall": "patch-package && husky install",
+    "prerelease": "npm run build",
+    "prettier": "prettier --cache --ignore-path .gitignore --ignore-path .prettierignore --write --list-different .",
+    "prettier:check": "prettier --cache --ignore-path .gitignore --ignore-path .prettierignore --check .",
+    "release": "npx changeset publish",
+    "test": "jest --no-watchman",
+    "test:bun": "bun test",
+    "test:leaks": "cross-env \"LEAK_TEST=1\" jest --no-watchman --detectOpenHandles --detectLeaks --forceExit",
+    "ts:check": "tsc --noEmit",
+    "version": "npx changeset version"
+  },
+  "optionalDependencies": {
+    "bun": "1.3.5"
+  },
+  "devDependencies": {
+    "@apollo/client": "4.0.11",
+    "@babel/core": "7.28.5",
+    "@babel/plugin-proposal-class-properties": "7.18.6",
+    "@babel/plugin-proposal-explicit-resource-management": "7.27.4",
+    "@babel/preset-env": "7.28.5",
+    "@babel/preset-typescript": "7.28.5",
+    "@changesets/changelog-github": "0.5.2",
+    "@changesets/cli": "2.29.8",
+    "@envelop/core": "5.4.0",
+    "@graphql-tools/delegate": "12.0.4",
+    "@theguild/prettier-config": "3.0.1",
+    "@theguild/remark-mermaid": "0.3.0",
+    "@types/jest": "30.0.0",
+    "@types/node": "25.0.3",
+    "@typescript-eslint/eslint-plugin": "8.52.0",
+    "@typescript-eslint/parser": "8.52.0",
+    "@urql/core": "6.0.1",
+    "babel-jest": "30.2.0",
+    "bob-the-bundler": "7.0.1",
+    "concurrently": "9.2.1",
+    "cookie": "1.1.1",
+    "cross-env": "10.1.0",
+    "eslint": "9.39.2",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-config-standard": "17.1.0",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-n": "17.23.1",
+    "eslint-plugin-promise": "7.2.1",
+    "globby": "11.1.0",
+    "graphql": "16.12.0",
+    "graphql-yoga": "5.18.0",
+    "husky": "9.1.7",
+    "jest": "30.2.0",
+    "lint-staged": "16.2.7",
+    "patch-package": "8.0.1",
+    "prettier": "3.7.4",
+    "prettier-plugin-tailwindcss": "0.7.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "rimraf": "6.1.2",
+    "ts-jest": "29.4.6",
+    "tsx": "4.21.0",
+    "typedoc": "0.25.13",
+    "typedoc-plugin-markdown": "3.17.1",
+    "typedoc-plugin-rename-defaults": "0.7.3",
+    "typescript": "5.9.3",
+    "wonka": "6.3.5"
+  },
+  "overrides": {
+    "cookie": "1.1.1",
+    "esbuild": "0.27.2",
+    "estree-util-value-to-estree": "3.5.0",
+    "graphql": "16.12.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tmp": "0.2.5"
+  },
+  "lint-staged": {
+    "packages/**/src/**/*.{ts,tsx}": [
+      "cross-env \"ESLINT_USE_FLAT_CONFIG=false\" eslint --fix"
+    ],
+    "**/*.{ts,tsx,graphql,yml,md,mdx,json}": [
+      "prettier --write"
+    ]
+  }
+}

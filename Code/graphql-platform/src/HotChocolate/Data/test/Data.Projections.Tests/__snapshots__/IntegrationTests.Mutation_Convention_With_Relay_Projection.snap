@@ -1,0 +1,24 @@
+{
+  "data": {
+    "createRecord": {
+      "foo": [
+        {
+          "id": "Rm9vOkE=",
+          "fieldOfFoo": "fieldOfFoo"
+        },
+        {
+          "id": "Rm9vOkI=",
+          "fieldOfFoo": "fieldOfFoo"
+        }
+      ],
+      "errors": null,
+      "query": {
+        "node": {
+          "id": "QmFyOkE=",
+          "__typename": "Bar",
+          "fieldOfBar": "fieldOfBar"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "data": {
+    "withvalues1": [
+      "foo",
+      "bar"
+    ],
+    "withoutvalues1": [
+      "creature",
+      "comfort"
+    ],
+    "withvalues2": [
+      "ping",
+      "pong"
+    ],
+    "withoutvalues2": [
+      "electric",
+      "blue"
+    ],
+    "withfieldvalues1": {
+      "stringArray": ["foo", "man"],
+      "stringList": ["bar", "zap"],
+      "nestedList": [{"field": "bal"}]
+    },
+    "withoutfieldvalues1": {
+      "stringArray": ["dancing", "shepard"],
+      "stringList": ["poignant", "joker"],
+      "nestedList": [{"field": "big"}, {"field": "grunt"}]
+    }
+  }
+}

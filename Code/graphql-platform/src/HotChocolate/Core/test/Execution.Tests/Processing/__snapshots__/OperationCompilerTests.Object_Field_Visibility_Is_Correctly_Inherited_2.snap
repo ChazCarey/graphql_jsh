@@ -1,0 +1,40 @@
+query foo(
+  $v: Boolean!
+  $q: Boolean!
+) {
+  hero(episode: EMPIRE) @include(if: $v) {
+    name @include(if: $q)
+  }
+  ... on Query {
+    hero(episode: EMPIRE) {
+      id
+    }
+  }
+  ... @include(if: $v) {
+    hero(episode: EMPIRE) {
+      height
+    }
+  }
+}
+
+---------------------------------------------------------
+
+query foo(
+  $v: Boolean!
+  $q: Boolean!
+) @includeCondition(flag: 2) @includeCondition(flag: 3) {
+  ... on Query {
+    hero(episode: EMPIRE) @__execute(id: 0, kind: PURE, type: COMPOSITE) {
+      ... on Droid {
+        name @conditional @__execute(id: 1, kind: PURE, type: LEAF)
+        id @__execute(id: 2, kind: PURE, type: LEAF)
+        height @conditional @__execute(id: 3, kind: PURE, type: LEAF)
+      }
+      ... on Human {
+        name @conditional @__execute(id: 4, kind: PURE, type: LEAF)
+        id @__execute(id: 5, kind: PURE, type: LEAF)
+        height @conditional @__execute(id: 6, kind: PURE, type: LEAF)
+      }
+    }
+  }
+}

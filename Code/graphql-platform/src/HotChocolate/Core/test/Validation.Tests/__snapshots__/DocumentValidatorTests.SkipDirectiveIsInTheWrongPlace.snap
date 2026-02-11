@@ -1,0 +1,51 @@
+[
+  {
+    "Message": "Field \"field\" of type \"Query\" must have a selection of subfields. Did you mean \"field { ... }\"?",
+    "Code": null,
+    "Path": null,
+    "Locations": [
+      {
+        "Line": 2,
+        "Column": 5
+      }
+    ],
+    "Extensions": {
+      "declaringType": "Query",
+      "field": "field",
+      "type": "Query",
+      "responseName": "field",
+      "specifiedBy": "https://spec.graphql.org/October2021/#sec-Field-Selections-on-Objects-Interfaces-and-Unions-Types"
+    },
+    "Exception": null
+  },
+  {
+    "Message": "The specified directive is not valid in the current location.",
+    "Code": null,
+    "Path": null,
+    "Locations": [
+      {
+        "Line": 1,
+        "Column": 7
+      }
+    ],
+    "Extensions": {
+      "specifiedBy": "https://spec.graphql.org/October2021/#sec-Directives-Are-In-Valid-Locations"
+    },
+    "Exception": null
+  },
+  {
+    "Message": "The following variables were not declared: foo.",
+    "Code": null,
+    "Path": null,
+    "Locations": [
+      {
+        "Line": 1,
+        "Column": 1
+      }
+    ],
+    "Extensions": {
+      "specifiedBy": "https://spec.graphql.org/October2021/#sec-All-Variable-Uses-Defined"
+    },
+    "Exception": null
+  }
+]

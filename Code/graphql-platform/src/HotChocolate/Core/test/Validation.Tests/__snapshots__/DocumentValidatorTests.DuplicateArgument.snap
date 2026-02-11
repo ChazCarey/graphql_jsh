@@ -1,0 +1,29 @@
+[
+  {
+    "Message": "More than one argument with the same name in an argument set is ambiguous and invalid.",
+    "Code": null,
+    "Path": {
+      "Name": "arguments",
+      "Parent": {
+        "Parent": null,
+        "Length": 0,
+        "IsRoot": true
+      },
+      "Length": 1,
+      "IsRoot": false
+    },
+    "Locations": [
+      {
+        "Line": 8,
+        "Column": 38
+      }
+    ],
+    "Extensions": {
+      "type": "Arguments",
+      "field": "nonNullBooleanArgField",
+      "argument": "nonNullBooleanArg",
+      "specifiedBy": "https://spec.graphql.org/October2021/#sec-Argument-Uniqueness"
+    },
+    "Exception": null
+  }
+]

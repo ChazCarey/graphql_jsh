@@ -1,0 +1,22 @@
+{
+  "errors": [
+    {
+      "message": "Coordinates with M values cannot be transformed",
+      "locations": [
+        {
+          "line": 3,
+          "column": 21
+        }
+      ],
+      "path": [
+        "test"
+      ],
+      "extensions": {
+        "code": "HC0030"
+      }
+    }
+  ],
+  "data": {
+    "test": null
+  }
+}

@@ -1,0 +1,25 @@
+language: en-US
+ignoreRegExpList:
+  # Posessives
+  - /[a-z]{2,}'s/
+words:
+  # Terms of art
+  - roadmap
+  - endianness
+  - interoperation
+  - monospace
+  - openwebfoundation
+  - parallelization
+  - structs
+  - subselection
+  - mitigations
+  # Software
+  - ical
+  - WebDAV
+  - Protobuf
+  - WHATWG
+  - OWASP
+  # Deliberate typos
+  - qeury
+  - __typena
+  # Fictional characters / examples

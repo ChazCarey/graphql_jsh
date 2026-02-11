@@ -1,0 +1,35 @@
+{
+    "errors": [
+        {
+            "message": "Some Exception",
+            "locations": [
+                {
+                    "line": 3,
+                    "column": 5
+                }
+            ],
+            "path": [
+                "asyncSource",
+                "asyncWithGraphQLException"
+            ]
+        },
+        {
+            "message": "Some stuff when wrong",
+            "locations": [
+                {
+                    "line": 5,
+                    "column": 3
+                }
+            ],
+            "path": [
+                "exception"
+            ]
+        }
+    ],
+    "data": {
+        "asyncSource": {
+            "asyncWithGraphQLException": null
+        },
+        "exception": null
+    }
+}

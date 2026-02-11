@@ -1,0 +1,16 @@
+{
+  "data": {
+    "books": {
+      "edges": [
+        {
+          "node": {
+            "id": "Qm9vazox",
+            "author": {
+              "name": "Author"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

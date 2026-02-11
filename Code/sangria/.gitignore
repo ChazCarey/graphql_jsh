@@ -1,0 +1,19 @@
+*~
+
+# folders
+.bsp/
+.idea/
+target/
+lib/
+classes/
+
+# files
+*.iml
+*.sc
+*.swp
+
+# Metals!
+.metals/
+.bloop/
+.vscode/
+metals.sbt

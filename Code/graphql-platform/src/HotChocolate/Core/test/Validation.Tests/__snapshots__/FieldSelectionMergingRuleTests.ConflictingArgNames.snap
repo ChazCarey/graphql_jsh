@@ -1,0 +1,56 @@
+﻿[
+  {
+    "Message": "The field `isAtLocation` does not exist on the type `Dog`.",
+    "Code": null,
+    "Path": {
+      "Name": "catOrDog",
+      "Parent": {
+        "Parent": null,
+        "Length": 0,
+        "IsRoot": true
+      },
+      "Length": 1,
+      "IsRoot": false
+    },
+    "Locations": [
+      {
+        "Line": 8,
+        "Column": 5
+      }
+    ],
+    "Extensions": {
+      "type": "Dog",
+      "field": "isAtLocation",
+      "responseName": "isAtLocation",
+      "specifiedBy": "https://spec.graphql.org/October2021/#sec-Field-Selections-on-Objects-Interfaces-and-Unions-Types"
+    },
+    "Exception": null
+  },
+  {
+    "Message": "The field `isAtLocation` does not exist on the type `Dog`.",
+    "Code": null,
+    "Path": {
+      "Name": "catOrDog",
+      "Parent": {
+        "Parent": null,
+        "Length": 0,
+        "IsRoot": true
+      },
+      "Length": 1,
+      "IsRoot": false
+    },
+    "Locations": [
+      {
+        "Line": 9,
+        "Column": 5
+      }
+    ],
+    "Extensions": {
+      "type": "Dog",
+      "field": "isAtLocation",
+      "responseName": "isAtLocation",
+      "specifiedBy": "https://spec.graphql.org/October2021/#sec-Field-Selections-on-Objects-Interfaces-and-Unions-Types"
+    },
+    "Exception": null
+  }
+]

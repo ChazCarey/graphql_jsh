@@ -1,0 +1,419 @@
+import {
+  buildSchema,
+  GraphQLDirective,
+  GraphQLEnumType,
+  GraphQLID,
+  GraphQLInputObjectType,
+  GraphQLInputObjectTypeConfig,
+  GraphQLInt,
+  GraphQLList,
+  GraphQLNonNull,
+  GraphQLObjectType,
+  GraphQLSchema,
+  GraphQLString,
+  printSchema,
+  specifiedDirectives,
+  stripIgnoredCharacters,
+} from 'graphql';
+import { GraphQLJSON } from 'graphql-scalars';
+import { makeExecutableSchema } from '@graphql-tools/schema';
+import { stitchSchemas } from '@graphql-tools/stitch';
+import { RenameTypes, wrapSchema } from '@graphql-tools/wrap';
+import { printSchemaWithDirectives } from '../src/index.js';
+
+describe('printSchemaWithDirectives', () => {
+  it(`Should print with directives, while printSchema doesn't`, () => {
+    const schemaWithDirectives = buildSchema(/* GraphQL */ `
+      directive @entity on OBJECT
+      directive @id on FIELD_DEFINITION
+      directive @link on FIELD_DEFINITION
+
+      type Query {
+        me: User
+      }
+
+      type User @entity {
+        id: ID! @id
+        friends: [User!]! @link
+      }
+    `);
+
+    const printedSchemaByGraphQL = printSchema(schemaWithDirectives);
+    expect(printedSchemaByGraphQL).toContain('directive @entity on OBJECT');
+    expect(printedSchemaByGraphQL).not.toContain(`id: ID! @id`);
+    expect(printedSchemaByGraphQL).not.toContain(`friends: [User!]! @link`);
+    expect(printedSchemaByGraphQL).not.toContain(`type User @entity`);
+    const printedSchemaAlternative = printSchemaWithDirectives(schemaWithDirectives);
+    expect(printedSchemaAlternative).toContain('directive @entity on OBJECT');
+    expect(printedSchemaAlternative).toContain(`id: ID! @id`);
+    expect(printedSchemaAlternative).toContain(`friends: [User!]! @link`);
+    expect(printedSchemaAlternative).toContain(`type User @entity`);
+  });
+
+  it('Should print with directives, even without definitions', () => {
+    const schemaWithDirectives = stitchSchemas({
+      typeDefs: /* GraphQL */ `
+        type Query {
+          me: User
+        }
+
+        type User @entity {
+          id: ID! @id
+          friends: [User!]! @link
+        }
+      `,
+    });
+
+    const printedSchema = printSchemaWithDirectives(schemaWithDirectives);
+    expect(printedSchema).toContain(`id: ID! @id`);
+    expect(printedSchema).toContain(`friends: [User!]! @link`);
+    expect(printedSchema).toContain(`type User @entity`);
+  });
+
+  it('Should print with directives, even when using extend', () => {
+    // note that in graphql v14, similar test will fail when using buildSchema from graphql-js
+    // instead of makeExecutableSchema, because in v14, buildSchema ignores the extend keywords
+    const schemaWithDirectives = makeExecutableSchema({
+      typeDefs: `
+        directive @entity on OBJECT
+
+        type Query {
+          me: User
+        }
+
+        type User {
+          id: ID!
+          friends: [User!]!
+        }
+
+        extend type User @entity
+      `,
+    });
+
+    const printedSchemaAlternative = printSchemaWithDirectives(schemaWithDirectives);
+    expect(printedSchemaAlternative).toContain('directive @entity on OBJECT');
+    expect(printedSchemaAlternative).toContain(`type User @entity`);
+  });
+
+  it('Should print with directives even with code-first approach', () => {
+    const schemaTypes = Object.create(null);
+    schemaTypes.Query = new GraphQLObjectType({
+      name: 'Query',
+      fields: () => ({
+        me: { type: schemaTypes.User },
+      }),
+    });
+    schemaTypes.User = new GraphQLObjectType({
+      name: 'User',
+      fields: () => ({
+        id: {
+          type: new GraphQLNonNull(GraphQLID),
+          extensions: {
+            directives: {
+              id: {},
+            },
+          },
+        },
+        friends: {
+          type: new GraphQLNonNull(new GraphQLList(new GraphQLNonNull(schemaTypes.User))),
+          extensions: {
+            directives: {
+              link: {},
+            },
+          },
+        },
+      }),
+      extensions: {
+        directives: {
+          entity: {},
+        },
+      },
+    });
+
+    const schemaWithDirectives = new GraphQLSchema({
+      query: schemaTypes.Query,
+      directives: specifiedDirectives.concat([
+        new GraphQLDirective({
+          name: 'entity',
+          locations: ['OBJECT'] as any[],
+        }),
+        new GraphQLDirective({
+          name: 'id',
+          locations: ['FIELD_DEFINITION'] as any[],
+        }),
+        new GraphQLDirective({
+          name: 'link',
+          locations: ['FIELD_DEFINITION'] as any[],
+        }),
+      ]),
+    });
+
+    const printedSchema = printSchemaWithDirectives(schemaWithDirectives);
+    expect(printedSchema).toContain('directive @entity on OBJECT');
+    expect(printedSchema).toContain(`id: ID! @id`);
+    expect(printedSchema).toContain(`friends: [User!]! @link`);
+    expect(printedSchema).toContain(`type User @entity`);
+  });
+
+  it('Should print with directives with code-first approach, without directive defs', () => {
+    const schemaTypes = Object.create(null);
+    schemaTypes.Query = new GraphQLObjectType({
+      name: 'Query',
+      fields: () => ({
+        me: { type: schemaTypes.User },
+      }),
+    });
+    schemaTypes.User = new GraphQLObjectType({
+      name: 'User',
+      fields: () => ({
+        id: {
+          type: new GraphQLNonNull(GraphQLID),
+          extensions: {
+            directives: {
+              id: {},
+            },
+          },
+        },
+        friends: {
+          type: new GraphQLNonNull(new GraphQLList(new GraphQLNonNull(schemaTypes.User))),
+          extensions: {
+            directives: {
+              link: {},
+            },
+          },
+        },
+      }),
+      extensions: {
+        directives: {
+          entity: {},
+        },
+      },
+    });
+
+    const schemaWithDirectives = new GraphQLSchema({
+      query: schemaTypes.Query,
+    });
+
+    const printedSchema = printSchemaWithDirectives(schemaWithDirectives);
+    expect(printedSchema).toContain(`id: ID! @id`);
+    expect(printedSchema).toContain(`friends: [User!]! @link`);
+    expect(printedSchema).toContain(`type User @entity`);
+  });
+
+  it(`Should print types correctly if they don't have astNode`, () => {
+    const schema = makeExecutableSchema({
+      typeDefs: `
+      scalar JSON
+
+      type TestType {
+        testField: JSON!
+      }
+
+      type Other {
+        something: String
+      }
+
+      type Query {
+        test: TestType
+        other: Other!
+      }
+      `,
+      resolvers: {
+        Other: {
+          something: () => 'a',
+        },
+        JSON: GraphQLJSON,
+      },
+    });
+
+    const output = printSchemaWithDirectives(schema);
+
+    const specifiedByValue = ((GraphQLJSON as any)['specifiedByUrl'] ||
+      (GraphQLJSON as any)['specifiedByURL']) as string;
+    if (specifiedByValue) {
+      expect(output).toContain(`scalar JSON @specifiedBy(url: "${specifiedByValue}")`);
+    } else {
+      expect(output).toContain('scalar JSON');
+    }
+    expect(output).toContain('type Other');
+    expect(output).toContain('type TestType');
+    expect(output).toContain('type Query');
+  });
+
+  it(`Should print directives correctly if they don't have astNode`, () => {
+    const schema = new GraphQLSchema({
+      directives: [
+        new GraphQLDirective({
+          name: 'dummy',
+          locations: ['QUERY'] as any[],
+        }),
+      ],
+    } as any);
+
+    const output = printSchemaWithDirectives(schema);
+
+    expect(output).toContain('directive @dummy on QUERY');
+  });
+
+  it(`Should print enum value deprecations correctly if they don't have astNode`, () => {
+    const schema = new GraphQLSchema({
+      query: new GraphQLObjectType({
+        name: 'Query',
+        fields: {},
+      }),
+      types: [
+        new GraphQLEnumType({
+          name: 'Color',
+          values: {
+            RED: {
+              value: 'RED',
+              deprecationReason: 'No longer supported',
+            },
+            BLUE: {
+              value: 'BLUE',
+            },
+          },
+        }),
+      ],
+    });
+
+    const output = printSchemaWithDirectives(schema);
+
+    expect(output).toContain('RED @deprecated(reason: "No longer supported")');
+  });
+
+  it('should print comments', () => {
+    const schema = makeExecutableSchema({
+      typeDefs: /* GraphQL */ `
+        """
+        Test Query Comment
+        """
+        type Query {
+          """
+          Test Field Comment
+          """
+          foo: String
+        }
+      `,
+    });
+    const output = printSchemaWithDirectives(schema);
+
+    expect(output).toContain('Test Query Comment');
+    expect(output).toContain('Test Field Comment');
+  });
+  it('should print transformed schema correctly', () => {
+    const printedSchema = /* GraphQL */ `
+      type Foo {
+        bar: String
+      }
+      type Bar {
+        foo: Foo
+      }
+      type Query {
+        bar: Bar
+      }
+    `;
+
+    const schema = buildSchema(printedSchema);
+
+    const transformedSchema = wrapSchema({
+      schema,
+      transforms: [new RenameTypes(typeName => `My${typeName}`)],
+    });
+    const printedTransformedSchema = printSchemaWithDirectives(transformedSchema);
+    expect(printedTransformedSchema).not.toContain('type Foo');
+    expect(printedTransformedSchema).toContain('type MyFoo');
+    expect(printedTransformedSchema).not.toContain('type Bar');
+    expect(printedTransformedSchema).toContain('type MyBar');
+    expect(printedTransformedSchema).not.toContain('bar: Bar');
+    expect(printedTransformedSchema).toContain('bar: MyBar');
+    expect(printedTransformedSchema).not.toContain('foo: Foo');
+    expect(printedTransformedSchema).toContain('foo: MyFoo');
+  });
+  it('should print all directives', async () => {
+    const typeDefs = /* GraphQL */ `
+      directive @SCHEMA on SCHEMA
+      directive @SCALAR on SCALAR
+      directive @OBJECT on OBJECT
+      directive @ARGUMENT_DEFINITION on ARGUMENT_DEFINITION
+      directive @FIELD_DEFINITION on FIELD_DEFINITION
+      directive @INTERFACE on INTERFACE
+      directive @UNION on UNION
+      directive @ENUM on ENUM
+      directive @ENUM_VALUE on ENUM_VALUE
+      directive @INPUT_OBJECT on INPUT_OBJECT
+      directive @INPUT_FIELD_DEFINITION on INPUT_FIELD_DEFINITION
+
+      schema @SCHEMA {
+        query: SomeType
+      }
+
+      scalar DateTime @SCALAR
+
+      type SomeType @OBJECT {
+        someField(someArg: Int! @ARGUMENT_DEFINITION): String @FIELD_DEFINITION
+      }
+
+      interface SomeInterface @INTERFACE {
+        someField: String
+      }
+
+      union SomeUnion @UNION = SomeType
+
+      enum SomeEnum @ENUM {
+        someEnumValue @ENUM_VALUE
+      }
+
+      input SomeInputType @INPUT_OBJECT {
+        someInputField: String @INPUT_FIELD_DEFINITION
+        someOtherInputField: Int = 1
+      }
+    `;
+    const schema = buildSchema(typeDefs);
+    const printedSchema = printSchemaWithDirectives(schema);
+    const printedSchemaLines = typeDefs.split('\n');
+    for (const line of printedSchemaLines) {
+      expect(printedSchema).toContain(line.trim());
+    }
+  });
+  it(`prints oneOf correctly if they don't have astNode`, () => {
+    const oneOfInputType = new GraphQLInputObjectType({
+      name: 'OneOfInput',
+      isOneOf: true,
+      fields: {
+        a: {
+          type: GraphQLString,
+        },
+        b: {
+          type: GraphQLInt,
+        },
+      },
+    } as GraphQLInputObjectTypeConfig);
+    // Only if `isOneOf` is supported, it should print the directive
+    if ((oneOfInputType as any).isOneOf) {
+      const schema = new GraphQLSchema({
+        query: new GraphQLObjectType({
+          name: 'Query',
+          fields: {},
+        }),
+        types: [oneOfInputType],
+      });
+
+      const output = printSchemaWithDirectives(schema);
+      expect(output).toContain('input OneOfInput @oneOf');
+    }
+  });
+  it('prints a federation-style subgraph schema correctly', () => {
+    const sdl = stripIgnoredCharacters(/* GraphQL */ `
+      extend schema @link(url: "https://specs.apollo.dev/federation/v2.0", import: ["@key"])
+
+      type User @key(fields: "id") {
+        id: ID!
+        username: String
+      }
+    `);
+    const userSubgraph = buildSchema(sdl, { assumeValid: true, assumeValidSDL: true });
+    const printedSchema = stripIgnoredCharacters(printSchemaWithDirectives(userSubgraph));
+    expect(printedSchema).toBe(sdl);
+  });
+});

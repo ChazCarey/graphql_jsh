@@ -1,0 +1,11 @@
+{
+  "data": {
+    "nodes": [
+      {
+        "id": "Rm9vOkE=",
+        "__typename": "Foo",
+        "fieldOfFoo": "fieldOfFoo"
+      }
+    ]
+  }
+}

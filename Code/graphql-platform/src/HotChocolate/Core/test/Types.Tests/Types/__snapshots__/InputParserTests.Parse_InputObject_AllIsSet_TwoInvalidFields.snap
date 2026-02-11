@@ -1,0 +1,13 @@
+{
+  "errors": [
+    {
+      "message": "The fields ``field3`, `field4`` do not exist on the type `TestInput`.",
+      "path": [
+        "root"
+      ],
+      "extensions": {
+        "type": "TestInput"
+      }
+    }
+  ]
+}

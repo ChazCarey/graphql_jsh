@@ -1,0 +1,79 @@
+<Project>
+  <ItemGroup>
+    <PropertyPageSchema Include="$(MSBuildThisFileDirectory)StrawberryShake.MSBuild.xaml" />
+    <PropertyPageSchema Include="$(MSBuildThisFileDirectory)StrawberryShake.MSBuild.ContentType.xaml" />
+    <AvailableItemName Include="GraphQL"/>
+    <GenerateGraphQLCodeItems Include="@(GraphQL)" />
+    <GenerateGraphQLCodeItems Include="$(MSBuildProjectFullPath)" />
+    <GenerateGraphQLCodeItems Include="$(MSBuildThisFileFullPath)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <CoreCompileDependsOn>
+      GenerateGraphQLCode;
+      $(CoreCompileDependsOn)
+    </CoreCompileDependsOn>
+  </PropertyGroup>
+
+  <Target
+    Name="GenerateGraphQLCode"
+    BeforeTargets="BeforeBuild"
+    DependsOnTargets="_GraphQLCodeGenerationRoot; _GenerateGraphQLCode">
+    <ItemGroup>
+      <Compile Include="$(GraphQLCodeGenerationRoot)\**\*.cs" Condition="'$(GraphQLCodeGenerationRoot)' != ''"/>
+    </ItemGroup>
+  </Target>
+
+  <Target
+    Name="_GraphQLCodeGenerationRoot">
+    <PropertyGroup>
+      <GraphQLCodeGenerationRoot>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)berry'))</GraphQLCodeGenerationRoot>
+    </PropertyGroup>
+  </Target>
+
+  <Target
+    Name="_GenerateGraphQLCode"
+    Inputs="@(GenerateGraphQLCodeItems)"
+    Outputs="$(GraphQLCodeGenerationRoot)\.build.info"
+    DependsOnTargets="_GraphQLCodeGenerationRoot"
+    Condition="'@(GraphQL)' != ''">
+
+    <PropertyGroup>
+      <DotNetMajor Condition="$([MSBuild]::VersionGreaterThanOrEquals($(NETCoreSdkVersion), 8))">8</DotNetMajor>
+      <DotNetMajor Condition="$([MSBuild]::VersionGreaterThanOrEquals($(NETCoreSdkVersion), 9))">9</DotNetMajor>
+      <DotNetMajor Condition="$([MSBuild]::VersionGreaterThanOrEquals($(NETCoreSdkVersion), 10))">10</DotNetMajor>
+    </PropertyGroup>
+
+    <Error
+      Text="The Strawberry Shake code generation requires .NET SDK 8, 9, or 10 to work."
+      Condition="'$(DotNetMajor)' != '8' AND '$(DotNetMajor)' != '9' AND '$(DotNetMajor)' != '10'" />
+
+    <PropertyGroup>
+      <GraphQLOperationGenerationRoot>$(MSBuildProjectDirectory)\$(GraphQLPersistedOperationOutput.TrimEnd('/').TrimEnd('\'))</GraphQLOperationGenerationRoot>
+      <GenTool Condition="'$(DotNetMajor)' == '8'">$([System.IO.Path]::Combine($(MSBuildThisFileDirectory), "..", "tools", "net8", "dotnet-graphql.dll"))</GenTool>
+      <GenTool Condition="'$(DotNetMajor)' == '9'">$([System.IO.Path]::Combine($(MSBuildThisFileDirectory), "..", "tools", "net9", "dotnet-graphql.dll"))</GenTool>
+      <GenTool Condition="'$(DotNetMajor)' == '10'">$([System.IO.Path]::Combine($(MSBuildThisFileDirectory), "..", "tools", "net10", "dotnet-graphql.dll"))</GenTool>
+    </PropertyGroup>
+
+    <PropertyGroup>
+      <GenCommand>dotnet &quot;$(GenTool)&quot; generate &quot;$(MSBuildProjectDirectory)&quot;</GenCommand>
+      <GenCommand>$(GenCommand) -o &quot;$(GraphQLCodeGenerationRoot)&quot;</GenCommand>
+      <GenCommand Condition="'$(RootNamespace)' != ''">$(GenCommand) -n $(RootNamespace)</GenCommand>
+      <GenCommand Condition="'$(GraphQLPersistedOperationOutput)' != ''">$(GenCommand) -q &quot;$(GraphQLOperationGenerationRoot)&quot;</GenCommand>
+      <GenCommand Condition="'$(GraphQLRequestHash)' != ''">$(GenCommand) -a $(GraphQLRequestHash)</GenCommand>
+      <GenCommand Condition="'$(GraphQLStrictSchemaValidation)' != 'enable'">$(GenCommand) -s</GenCommand>
+      <GenCommand Condition="'$(GraphQLClientStore)' != 'enable'">$(GenCommand) -t</GenCommand>
+      <GenCommand Condition="'$(GraphQLRazorComponents)' == 'enable'">$(GenCommand) -r</GenCommand>
+      <GenCommand Condition="'$(GraphQLPersistedOperationFormat)' == 'relay'">$(GenCommand) --relayFormat</GenCommand>
+    </PropertyGroup>
+
+    <Message Text="MSBuildProjectDirectory: $(MSBuildProjectDirectory)" Importance="High" Condition="'$(GraphQLDebug)' == 'enable'" />
+    <Message Text="MSBuildThisFileDirectory: $(MSBuildThisFileDirectory)" Importance="High" Condition="'$(GraphQLDebug)' == 'enable'" />
+    <Message Text="$(GenCommand)" Importance="High" Condition="'$(GraphQLDebug)' == 'enable'" />
+    <Exec Command="$(GenCommand)" WorkingDirectory="$(MSBuildThisFileDirectory)" ConsoleToMsBuild="true" />
+
+    <MakeDir Directories="$(GraphQLCodeGenerationRoot)" Condition="!EXISTS('$(GraphQLCodeGenerationRoot)\.build.info')" />
+    <Touch Files="$(GraphQLCodeGenerationRoot)\.build.info" AlwaysCreate="true" />
+  </Target>
+
+</Project>

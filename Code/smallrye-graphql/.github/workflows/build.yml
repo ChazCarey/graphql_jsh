@@ -1,0 +1,147 @@
+name: SmallRye Build
+
+on:
+  push:
+    branches:
+      - 'main'
+    paths-ignore:
+      - '.gitignore'
+      - 'CODEOWNERS'
+      - 'LICENSE'
+      - 'NOTICE'
+      - 'README*'
+  pull_request:
+    paths-ignore:
+      - '.gitignore'
+      - 'CODEOWNERS'
+      - 'LICENSE'
+      - 'NOTICE'
+      - 'README*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 21, 25]
+    name: build with jdk ${{matrix.java}}
+
+    steps:
+      - uses: actions/checkout@v2
+        name: checkout
+
+      - uses: actions/setup-java@v5
+        name: set up jdk ${{matrix.java}}
+        with:
+          java-version: ${{matrix.java}}
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Install graphviz
+        run: sudo apt install graphviz
+        
+      - name: build with maven
+        run: GITHUB_ACTION_REPOSITORY=whatever GITHUB_ACTION_REF=whatever ./mvnw -B formatter:validate impsort:check javadoc:javadoc install --file pom.xml 
+        # the GITHUB* properties are a workaround for Stork whose MicroProfileConfigProvider blows up when it sees an empty property
+
+  wildfly-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: [17]
+    name: WildFly GraphQL feature pack tests
+
+    steps:
+      - uses: actions/checkout@v2
+        name: checkout
+
+      - name: checkout WildFly feature pack repository
+        uses: actions/checkout@v2
+        with:
+          repository: wildfly-extras/wildfly-graphql-feature-pack
+          ref: main
+          path: wildfly-graphql-feature-pack
+
+      - uses: actions/setup-java@v5
+        name: set up jdk ${{matrix.java}}
+        with:
+          java-version: ${{matrix.java}}
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: build with maven
+        run: ./mvnw -B install -DskipTests --file pom.xml
+
+      - name: Install xmllint
+        run: sudo apt-get update && sudo apt-get install libxml2-utils
+
+      - name: run WildFly feature pack tests
+        run: |
+          SMALLRYE_VERSION=$(xmllint --xpath '/*[local-name()="project"]/*[local-name()="version"]/text()' pom.xml) && \
+          echo "SMALLRYE_VERSION=$SMALLRYE_VERSION" && \
+          ./mvnw -B install -Dversion.io.smallrye.graphql=$SMALLRYE_VERSION --file wildfly-graphql-feature-pack/pom.xml
+
+  quarkus-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: [17, 25]
+    name: Quarkus tests
+
+    steps:
+      - uses: actions/checkout@v2
+        name: checkout
+        with:
+          path: smallrye-graphql
+
+      - name: checkout Quarkus repository
+        uses: actions/checkout@v2
+        with:
+          repository: quarkusio/quarkus
+          ref: main
+          path: quarkus
+
+      - uses: actions/setup-java@v5
+        name: set up jdk ${{matrix.java}}
+        with:
+          java-version: ${{matrix.java}}
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: build with maven
+        run: cd smallrye-graphql && ./mvnw -B install -DskipTests; cd ..
+
+      - name: Install xmllint
+        run: sudo apt-get update && sudo apt-get install libxml2-utils
+
+      - name: run Quarkus tests
+        run: |
+          SMALLRYE_VERSION=$(xmllint --xpath '/*[local-name()="project"]/*[local-name()="version"]/text()' smallrye-graphql/pom.xml) && \
+          echo "SMALLRYE_VERSION=$SMALLRYE_VERSION" && \
+          cd quarkus && \
+          ./mvnw -B install -Dsmallrye-graphql.version=$SMALLRYE_VERSION -Dquickly && \
+          ./mvnw -B verify -Dsmallrye-graphql.version=$SMALLRYE_VERSION -Dnative \
+            -pl extensions/smallrye-graphql-client/deployment,extensions/smallrye-graphql-client/runtime,extensions/smallrye-graphql/deployment,extensions/smallrye-graphql/runtime,integration-tests/smallrye-graphql,integration-tests/smallrye-graphql-client,integration-tests/hibernate-orm-graphql-panache,extensions/oidc-client-graphql/deployment,extensions/oidc-client-graphql/runtime,tcks/microprofile-graphql -Ptcks
+
+  quality:
+    needs: [build]
+#    if: github.event_name == 'push' && github.repository == 'smallrye/smallrye-graphql'
+#    TODO: sonar isn't properly set up now, so skipping this
+    if: false 
+    runs-on: ubuntu-latest
+    name: quality
+
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-java@v5
+        with:
+          java-version: 17
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: sonar
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+        run: ./mvnw -B install --file pom.xml -Pcoverage javadoc:javadoc sonar:sonar -Dsonar.projectKey=smallrye_smallrye-graphql -Dsonar.login=$SONAR_TOKEN

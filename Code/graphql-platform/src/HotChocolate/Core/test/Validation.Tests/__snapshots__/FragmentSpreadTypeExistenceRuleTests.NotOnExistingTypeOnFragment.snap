@@ -1,0 +1,28 @@
+[
+  {
+    "Message": "Unknown type `NotInSchema`.",
+    "Code": null,
+    "Path": {
+      "Name": "dog",
+      "Parent": {
+        "Parent": null,
+        "Length": 0,
+        "IsRoot": true
+      },
+      "Length": 1,
+      "IsRoot": false
+    },
+    "Locations": [
+      {
+        "Line": 7,
+        "Column": 1
+      }
+    ],
+    "Extensions": {
+      "typeCondition": "NotInSchema",
+      "fragment": "notOnExistingType",
+      "specifiedBy": "https://spec.graphql.org/October2021/#sec-Fragment-Spread-Type-Existence"
+    },
+    "Exception": null
+  }
+]

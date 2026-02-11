@@ -1,0 +1,11 @@
+schema {
+  query: Foo
+}
+
+type Bar {
+  baz: String!
+}
+
+type Foo {
+  bar: Bar!
+}

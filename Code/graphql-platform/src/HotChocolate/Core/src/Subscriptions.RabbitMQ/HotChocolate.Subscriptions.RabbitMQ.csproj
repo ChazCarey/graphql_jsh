@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>HotChocolate.Subscriptions.RabbitMQ</PackageId>
+    <AssemblyName>HotChocolate.Subscriptions.RabbitMQ</AssemblyName>
+    <RootNamespace>HotChocolate.Subscriptions.RabbitMQ</RootNamespace>
+    <Description>Contains a Hot Chocolate GraphQL subscription provider for RabbitMQ.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HotChocolate.Subscriptions.RabbitMQ.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Execution.Configuration.Abstractions\HotChocolate.Execution.Configuration.Abstractions.csproj" />
+    <ProjectReference Include="..\Subscriptions\HotChocolate.Subscriptions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\RabbitMQResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RabbitMQResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\RabbitMQResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RabbitMQResources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="RabbitMQ.Client" />
+  </ItemGroup>
+
+</Project>

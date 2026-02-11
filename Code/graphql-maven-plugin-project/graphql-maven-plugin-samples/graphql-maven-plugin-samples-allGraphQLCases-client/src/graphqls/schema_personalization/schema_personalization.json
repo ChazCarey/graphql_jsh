@@ -1,0 +1,100 @@
+{
+	"entityPersonalizations": [
+		{
+			"name": "[enums]",
+			"addAnnotation": "@com.generated.annotation.AllEnums1(\"enum1\")\n@com.generated.annotation.AllEnums2(\"enum2\")"
+		},
+		{
+			"name": "[input types]",
+			"addInterface": "com.generated.interfaces.AllInputTypes1,com.generated.interfaces.AllInputTypes2"
+		},
+		{
+			"name": "[interfaces]",
+			"addInterface": "com.generated.interfaces.AllInterfaces1,com.generated.interfaces.AllInterfaces2"
+		},
+		{
+			"name": "[types]",
+			"addInterface": "com.generated.interfaces.AllTypes1,com.generated.interfaces.AllTypes2"
+		},
+		{
+			"name": "[unions]",
+			"addInterface": "com.generated.interfaces.AllUnions1,com.generated.interfaces.AllUnions2"
+		},
+		{
+			"name": "Human",
+			"addAnnotation": "@com.generated.annotation.MyAdditionalAnnotation",
+			"addInterface": "com.generated.interfaces.HumanInterface",
+			"newFields": [
+				{
+					"name": "age",
+					"type": "Int",
+					"id": false,
+					"list": false,
+					"mandatory": false,
+					"addAnnotation": "@com.generated.annotation.LocalAnnotation(\"age\")"
+				},
+				{
+					"name": "age2",
+					"type": "Int",
+					"id": false,
+					"list": true,
+					"mandatory": true,
+					"addAnnotation": "@com.generated.annotation.LocalAnnotation(\"age2\")"
+				}
+			]
+		},
+		{
+			"name": "Droid",
+			"addAnnotation": "@com.generated.annotation.MyReplacementAnnotation",
+			"addInterface": "com.generated.interfaces.AllTypes1,com.generated.interfaces.AllTypes2",
+			"fieldPersonalizations": [
+				{
+					"name": "id",
+					"addAnnotation": "@com.generated.annotation.LocalAnnotation(\"local annotation\")"
+				},
+				{
+					"name": "name",
+					"addAnnotation": "@com.generated.annotation.LocalAnnotation(\"an annotation\")"
+				}
+			],
+			"newFields": [
+				{
+					"name": "age",
+					"type": "Int",
+					"id": false,
+					"list": false,
+					"mandatory": false,
+					"addAnnotation": "@com.generated.annotation.MyReplacementAnnotation"
+				}
+			]
+		},
+		{
+			"name": "DroidInput",
+			"addInterface": "com.generated.interfaces.DroidInputInterface"
+		},
+		{
+			"name": "extends",
+			"addAnnotation": "@com.generated.annotation.LocalAnnotation(\"enum's annotation\")"
+		},
+		{
+			"name": "AnyCharacter",
+			"addAnnotation": "@com.generated.annotation.LocalAnnotation(\"union's annotation\")",
+			"addInterface": "com.generated.interfaces.AnyCharacterInterface"
+		},
+		{
+			"name": "Character",
+			"addAnnotation": "@com.generated.annotation.LocalAnnotation(\"interface's annotation\")",
+			"addInterface": "com.generated.interfaces.CharacterInterface",
+			"newFields": [
+				{
+					"name": "age",
+					"type": "Int",
+					"id": false,
+					"list": false,
+					"mandatory": false,
+					"addAnnotation": "@com.generated.annotation.LocalAnnotation(\"interface method's annotation\")"
+				}
+			]
+		}
+	]
+}

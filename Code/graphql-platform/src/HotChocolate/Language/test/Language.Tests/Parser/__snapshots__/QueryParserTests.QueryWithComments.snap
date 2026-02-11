@@ -1,0 +1,283 @@
+Query
+---------------
+{
+  hero {
+    name
+    friends(a: "foo", b: 123456, c: null, d: true) {
+      name
+    }
+  }
+}
+---------------
+
+AST
+---------------
+{
+  "Kind": "Document",
+  "Location": {
+    "Start": 0,
+    "End": 154,
+    "Line": 1,
+    "Column": 1
+  },
+  "Definitions": [
+    {
+      "Kind": "OperationDefinition",
+      "Location": {
+        "Start": 0,
+        "End": 154,
+        "Line": 1,
+        "Column": 1
+      },
+      "Name": null,
+      "Description": null,
+      "Operation": "Query",
+      "VariableDefinitions": [],
+      "Directives": [],
+      "SelectionSet": {
+        "Kind": "SelectionSet",
+        "Location": {
+          "Start": 0,
+          "End": 154,
+          "Line": 1,
+          "Column": 1
+        },
+        "Selections": [
+          {
+            "Kind": "Field",
+            "Alias": null,
+            "Arguments": [],
+            "SelectionSet": {
+              "Kind": "SelectionSet",
+              "Location": {
+                "Start": 11,
+                "End": 154,
+                "Line": 2,
+                "Column": 10
+              },
+              "Selections": [
+                {
+                  "Kind": "Field",
+                  "Alias": null,
+                  "Arguments": [],
+                  "SelectionSet": null,
+                  "Location": {
+                    "Start": 21,
+                    "End": 78,
+                    "Line": 3,
+                    "Column": 9
+                  },
+                  "Name": {
+                    "Kind": "Name",
+                    "Location": {
+                      "Start": 21,
+                      "End": 78,
+                      "Line": 3,
+                      "Column": 9
+                    },
+                    "Value": "name"
+                  },
+                  "Directives": []
+                },
+                {
+                  "Kind": "Field",
+                  "Alias": null,
+                  "Arguments": [
+                    {
+                      "Kind": "Argument",
+                      "Location": {
+                        "Start": 79,
+                        "End": 90,
+                        "Line": 5,
+                        "Column": 17
+                      },
+                      "Name": {
+                        "Kind": "Name",
+                        "Location": {
+                          "Start": 79,
+                          "End": 81,
+                          "Line": 5,
+                          "Column": 17
+                        },
+                        "Value": "a"
+                      },
+                      "Value": {
+                        "Kind": "StringValue",
+                        "Location": {
+                          "Start": 82,
+                          "End": 90,
+                          "Line": 5,
+                          "Column": 20
+                        },
+                        "Value": "foo",
+                        "Block": false
+                      }
+                    },
+                    {
+                      "Kind": "Argument",
+                      "Location": {
+                        "Start": 89,
+                        "End": 101,
+                        "Line": 5,
+                        "Column": 27
+                      },
+                      "Name": {
+                        "Kind": "Name",
+                        "Location": {
+                          "Start": 89,
+                          "End": 91,
+                          "Line": 5,
+                          "Column": 27
+                        },
+                        "Value": "b"
+                      },
+                      "Value": {
+                        "Kind": "IntValue",
+                        "Location": {
+                          "Start": 92,
+                          "End": 101,
+                          "Line": 5,
+                          "Column": 30
+                        },
+                        "Value": "123456"
+                      }
+                    },
+                    {
+                      "Kind": "Argument",
+                      "Location": {
+                        "Start": 100,
+                        "End": 110,
+                        "Line": 5,
+                        "Column": 38
+                      },
+                      "Name": {
+                        "Kind": "Name",
+                        "Location": {
+                          "Start": 100,
+                          "End": 102,
+                          "Line": 5,
+                          "Column": 38
+                        },
+                        "Value": "c"
+                      },
+                      "Value": {
+                        "Kind": "NullValue",
+                        "Location": {
+                          "Start": 103,
+                          "End": 110,
+                          "Line": 5,
+                          "Column": 41
+                        },
+                        "Value": null
+                      }
+                    },
+                    {
+                      "Kind": "Argument",
+                      "Location": {
+                        "Start": 109,
+                        "End": 117,
+                        "Line": 5,
+                        "Column": 47
+                      },
+                      "Name": {
+                        "Kind": "Name",
+                        "Location": {
+                          "Start": 109,
+                          "End": 111,
+                          "Line": 5,
+                          "Column": 47
+                        },
+                        "Value": "d"
+                      },
+                      "Value": {
+                        "Kind": "BooleanValue",
+                        "Location": {
+                          "Start": 112,
+                          "End": 117,
+                          "Line": 5,
+                          "Column": 50
+                        },
+                        "Value": true
+                      }
+                    }
+                  ],
+                  "SelectionSet": {
+                    "Kind": "SelectionSet",
+                    "Location": {
+                      "Start": 118,
+                      "End": 152,
+                      "Line": 5,
+                      "Column": 56
+                    },
+                    "Selections": [
+                      {
+                        "Kind": "Field",
+                        "Alias": null,
+                        "Arguments": [],
+                        "SelectionSet": null,
+                        "Location": {
+                          "Start": 132,
+                          "End": 146,
+                          "Line": 6,
+                          "Column": 13
+                        },
+                        "Name": {
+                          "Kind": "Name",
+                          "Location": {
+                            "Start": 132,
+                            "End": 146,
+                            "Line": 6,
+                            "Column": 13
+                          },
+                          "Value": "name"
+                        },
+                        "Directives": []
+                      }
+                    ]
+                  },
+                  "Location": {
+                    "Start": 71,
+                    "End": 152,
+                    "Line": 5,
+                    "Column": 9
+                  },
+                  "Name": {
+                    "Kind": "Name",
+                    "Location": {
+                      "Start": 71,
+                      "End": 79,
+                      "Line": 5,
+                      "Column": 9
+                    },
+                    "Value": "friends"
+                  },
+                  "Directives": []
+                }
+              ]
+            },
+            "Location": {
+              "Start": 6,
+              "End": 154,
+              "Line": 2,
+              "Column": 5
+            },
+            "Name": {
+              "Kind": "Name",
+              "Location": {
+                "Start": 6,
+                "End": 12,
+                "Line": 2,
+                "Column": 5
+              },
+              "Value": "hero"
+            },
+            "Directives": []
+          }
+        ]
+      }
+    }
+  ],
+  "Count": 25,
+  "FieldsCount": 4
+}
+---------------

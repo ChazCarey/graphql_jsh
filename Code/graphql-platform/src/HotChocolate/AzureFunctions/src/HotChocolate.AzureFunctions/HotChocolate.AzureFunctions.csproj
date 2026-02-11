@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>HotChocolate.AzureFunctions</PackageId>
+    <AssemblyName>HotChocolate.AzureFunctions</AssemblyName>
+    <RootNamespace>HotChocolate.AzureFunctions</RootNamespace>
+    <Description>This package contains the GraphQL AzureFunctions integration for Hot Chocolate.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="$(AssemblyName).Tests"/>
+    <InternalsVisibleTo Include="HotChocolate.AzureFunctions.IsolatedProcess.Tests"/>
+    <InternalsVisibleTo Include="HotChocolate.AzureFunctions.IsolatedProcess"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\AspNetCore\src\AspNetCore\HotChocolate.AspNetCore.csproj"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ChilliCream.Nitro.App" />
+    <PackageReference Include="Microsoft.Azure.Functions.Extensions" />
+    <!-- TODO: https://github.com/Azure/azure-functions-dotnet-extensions/issues/75 -->
+    <PackageReference Include="Microsoft.Azure.WebJobs" VersionOverride="3.0.41" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\MSBuild\HotChocolate.AzureFunctions.props" Pack="true" PackagePath="build/HotChocolate.AzureFunctions.props" Visible="false"/>
+    <None Include="$(MSBuildThisFileDirectory)..\MSBuild\HotChocolate.AzureFunctions.targets" Pack="true" PackagePath="build/HotChocolate.AzureFunctions.targets" Visible="false"/>
+  </ItemGroup>
+
+</Project>

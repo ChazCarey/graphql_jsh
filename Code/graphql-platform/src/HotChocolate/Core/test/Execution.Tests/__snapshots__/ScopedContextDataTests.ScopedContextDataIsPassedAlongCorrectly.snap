@@ -1,0 +1,12 @@
+{
+  "data": {
+    "root": {
+      "a": {
+        "foo": "./root/a/foo"
+      },
+      "b": {
+        "foo": "./root/b/foo"
+      }
+    }
+  }
+}

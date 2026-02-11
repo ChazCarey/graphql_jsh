@@ -1,0 +1,19 @@
+{
+  "errors": [
+    {
+      "message": "The field `shouldWork` does not exist on the type `Query`.",
+      "locations": [
+        {
+          "line": 1,
+          "column": 3
+        }
+      ],
+      "extensions": {
+        "type": "Query",
+        "field": "shouldWork",
+        "responseName": "shouldWork",
+        "specifiedBy": "https://spec.graphql.org/October2021/#sec-Field-Selections-on-Objects-Interfaces-and-Unions-Types"
+      }
+    }
+  ]
+}

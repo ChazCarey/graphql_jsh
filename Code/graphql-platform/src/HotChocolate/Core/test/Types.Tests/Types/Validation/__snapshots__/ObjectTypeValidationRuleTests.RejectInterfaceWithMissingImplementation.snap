@@ -1,0 +1,9 @@
+﻿{
+  "message": "The field `second` must be implemented by object type `Foo`.",
+  "type": "Foo",
+  "extensions": {
+    "implementedField": "second",
+    "specifiedBy": "https://spec.graphql.org/October2021/#sec-Objects.Type-Validation"
+  }
+}
+

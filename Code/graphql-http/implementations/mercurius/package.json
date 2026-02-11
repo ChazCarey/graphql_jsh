@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "mercurius",
+  "url": "https://mercurius.dev",
+  "packageManager": "yarn@3.2.3",
+  "main": "index.mjs",
+  "scripts": {
+    "start": "node ."
+  },
+  "dependencies": {
+    "fastify": "^4.24.3",
+    "graphql": "^16.8.1",
+    "mercurius": "^13.3.1"
+  }
+}

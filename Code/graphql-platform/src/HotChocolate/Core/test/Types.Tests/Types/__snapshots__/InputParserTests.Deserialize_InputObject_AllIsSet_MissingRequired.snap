@@ -1,0 +1,13 @@
+{
+  "errors": [
+    {
+      "message": "The required input field `field1` is missing.",
+      "path": [
+        "field1"
+      ],
+      "extensions": {
+        "field": "Test2Input.field1"
+      }
+    }
+  ]
+}

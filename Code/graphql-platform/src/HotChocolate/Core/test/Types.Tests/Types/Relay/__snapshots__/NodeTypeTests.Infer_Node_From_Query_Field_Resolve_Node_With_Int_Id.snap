@@ -1,0 +1,9 @@
+﻿{
+  "data": {
+    "node": {
+      "id": "QmFyOjEyMw==",
+      "__typename": "Bar",
+      "clearTextId": 123
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>StrawberryShake.Transport.Http</PackageId>
+    <AssemblyName>StrawberryShake.Transport.Http</AssemblyName>
+    <RootNamespace>StrawberryShake.Transport.Http</RootNamespace>
+    <Description>GraphQL over HTTP transport implementation for StrawberryShake GraphQL clients.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.WebUtilities" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\StrawberryShake.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\HotChocolate\AspNetCore\src\Transport.Http\HotChocolate.Transport.Http.csproj" />
+  </ItemGroup>
+
+</Project>

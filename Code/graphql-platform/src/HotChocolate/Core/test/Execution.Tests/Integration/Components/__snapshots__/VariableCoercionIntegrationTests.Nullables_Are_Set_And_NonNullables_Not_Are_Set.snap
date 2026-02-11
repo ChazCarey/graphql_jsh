@@ -1,0 +1,14 @@
+{
+  "errors": [
+    {
+      "message": "The required input field `name` is missing.",
+      "path": [
+        "user",
+        "name"
+      ],
+      "extensions": {
+        "field": "UserInput.name"
+      }
+    }
+  ]
+}

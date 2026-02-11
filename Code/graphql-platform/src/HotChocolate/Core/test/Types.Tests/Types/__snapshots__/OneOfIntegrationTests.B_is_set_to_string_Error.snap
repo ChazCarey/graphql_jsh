@@ -1,0 +1,22 @@
+{
+  "errors": [
+    {
+      "message": "The specified value type of field `b` does not match the field type.",
+      "locations": [
+        {
+          "line": 1,
+          "column": 23
+        }
+      ],
+      "path": [
+        "example"
+      ],
+      "extensions": {
+        "fieldName": "b",
+        "fieldType": "Int",
+        "locationType": "Int",
+        "specifiedBy": "https://spec.graphql.org/October2021/#sec-Values-of-Correct-Type"
+      }
+    }
+  ]
+}

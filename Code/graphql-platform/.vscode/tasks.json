@@ -1,0 +1,76 @@
+{
+  // See https://go.microsoft.com/fwlink/?LinkId=733558
+  // for the documentation about the tasks.json format
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Initialize Repository",
+      "type": "shell",
+      "command": "./init.sh",
+      "windows": {
+        "command": ".\\init.cmd"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "type": "dotnet",
+      "task": "build",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "dotnet: build"
+    },
+    {
+      "label": "Build src/All.slnx",
+      "command": "dotnet",
+      "type": "shell",
+      "args": [
+        "build",
+        "src/All.slnx",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "silent"
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Build src/HotChocolate/Core/HotChocolate.Core.sln",
+      "command": "dotnet",
+      "type": "shell",
+      "args": [
+        "build",
+        "src/HotChocolate/Core/HotChocolate.Core.sln",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "silent"
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Test src/All.slnx",
+      "command": "dotnet",
+      "type": "shell",
+      "args": [
+        "test",
+        "src/All.slnx",
+        "--verbosity q",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "silent"
+      },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

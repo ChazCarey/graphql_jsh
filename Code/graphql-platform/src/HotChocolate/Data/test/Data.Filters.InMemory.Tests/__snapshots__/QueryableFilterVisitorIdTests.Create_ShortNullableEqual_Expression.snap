@@ -1,0 +1,38 @@
+12
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "barShort": "Rm9vU2hvcnROdWxsYWJsZToxMg=="
+      }
+    ]
+  }
+}
+---------------
+
+13
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "barShort": "Rm9vU2hvcnROdWxsYWJsZToxMw=="
+      }
+    ]
+  }
+}
+---------------
+
+null
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "barShort": null
+      }
+    ]
+  }
+}
+---------------

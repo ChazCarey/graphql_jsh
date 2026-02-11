@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+    id 'io.smallrye.graphql'
+}
+
+dependencies {
+    implementation "io.smallrye:smallrye-graphql:2.10.0"
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+}
+
+generateSchema {
+    // FIXME: how to properly pass properties to runs? see the comment in GradlePluginGenerateSchemaTest.java
+    includeScalars = Boolean.getBoolean("includeScalars")
+    includeDirectives = Boolean.getBoolean("includeDirectives")
+    includeSchemaDefinition = Boolean.getBoolean("includeSchemaDefinition")
+}
+
+group 'org.acme'
+version '1.0.0'

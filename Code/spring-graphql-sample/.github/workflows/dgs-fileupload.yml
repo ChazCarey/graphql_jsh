@@ -1,0 +1,35 @@
+# This workflow will build a Java project with Gradle
+# For more information see: https://help.github.com/actions/language-and-framework-guides/building-and-testing-java-with-gradle
+
+name: dgs-fileupload
+
+on:
+  push:
+    paths:
+      - "dgs-fileupload/**"
+    branches: [ master ]
+  pull_request:
+    paths:
+      - "dgs-fileupload/**"
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up JDK
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+    - name: Build with Gradle
+      run: |
+        cd dgs-fileupload
+        chmod +x gradlew
+        ./gradlew build    
+  

@@ -1,0 +1,44 @@
+testatestAndtestb
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "bar": "Rm9vTnVsbGFibGU6dGVzdGF0ZXN0"
+      },
+      {
+        "bar": "Rm9vTnVsbGFibGU6dGVzdGJ0ZXN0"
+      }
+    ]
+  }
+}
+---------------
+
+testbtestAndNull
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "bar": "Rm9vTnVsbGFibGU6dGVzdGJ0ZXN0"
+      },
+      {
+        "bar": null
+      }
+    ]
+  }
+}
+---------------
+
+testatest
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "bar": "Rm9vTnVsbGFibGU6dGVzdGF0ZXN0"
+      }
+    ]
+  }
+}
+---------------

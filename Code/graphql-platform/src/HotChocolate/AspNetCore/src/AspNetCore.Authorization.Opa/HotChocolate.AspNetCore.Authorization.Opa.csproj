@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>HotChocolate.AspNetCore.Authorization.Opa</PackageId>
+    <AssemblyName>HotChocolate.AspNetCore.Authorization.Opa</AssemblyName>
+    <RootNamespace>HotChocolate.AspNetCore.Authorization</RootNamespace>
+    <Description>This package contains the OPA authorization integrations for Hot Chocolate.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Core\src\Core\HotChocolate.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+{
+  "data": {
+    "books": {
+      "nodes": [
+        {
+          "id": "Qm9vazox"
+        }
+      ],
+      "edges": [
+        {
+          "node": {
+            "title": "BookTitle"
+          }
+        }
+      ]
+    }
+  }
+}

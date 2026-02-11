@@ -1,0 +1,47 @@
+12and13
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "barShort": "Rm9vU2hvcnROdWxsYWJsZToxMg=="
+      },
+      {
+        "barShort": "Rm9vU2hvcnROdWxsYWJsZToxMw=="
+      }
+    ]
+  }
+}
+---------------
+
+13and14
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "barShort": "Rm9vU2hvcnROdWxsYWJsZToxNA=="
+      },
+      {
+        "barShort": "Rm9vU2hvcnROdWxsYWJsZToxMw=="
+      }
+    ]
+  }
+}
+---------------
+
+13andNull
+---------------
+{
+  "data": {
+    "root": [
+      {
+        "barShort": null
+      },
+      {
+        "barShort": "Rm9vU2hvcnROdWxsYWJsZToxMw=="
+      }
+    ]
+  }
+}
+---------------

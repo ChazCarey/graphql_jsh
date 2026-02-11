@@ -1,0 +1,53 @@
+= SmallRye GraphQL Runner
+
+image:/server/runner/graphiql.png[link="/main/server/runner/graphiql.png"]
+
+== Starting the runner
+
+The running allow you to test the TCK app against a running server using https://github.com/graphql/graphiql[GraphiQL].
+
+You can run the server (Wildfly) using maven:
+
+[source,bash]
+----
+ mvn clean install
+ mvn wildfly:run
+----
+
+== Using the runner
+
+You can then navigate to http://localhost:8080/graphql-ui[http://localhost:8080/graphql-ui]
+
+To stop the server simply `ctrl-c` the maven process.
+
+== Example queries:
+
+=== Get all heroes
+
+[source,graphql]
+----
+query allHeroes {
+    allHeroes {
+        name
+        primaryLocation
+        superPowers
+        realName
+    }
+}
+----
+
+=== Test the `@Source` function
+
+[source,graphql]
+----
+{
+  superHero(name:"Iron Man"){
+    realName
+    currentLocation
+    secretToken {
+      value
+    }
+  }
+  
+}
+----
